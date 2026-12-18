@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>OxCreator</title>
+<script src="https://cdn.jsdelivr.net/npm/pptxgenjs@3.12.0/dist/pptxgen.bundle.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;500;700&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}body{margin:0;background:#000;color:#eef1f6;font:300 17px/1.7 Outfit,system-ui,sans-serif}
+main{max-width:1000px;margin:auto;padding:0 20px 60px}
+nav{display:flex;align-items:center;gap:10px;padding:16px 0;font-weight:500;font-size:21px}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:20px;min-height:460px}
+h1{font-size:clamp(38px,8vw,68px);line-height:1.08;margin:0 0 16px;font-weight:700;animation:in 1s both}
+h2,h3{font-weight:500;line-height:1.3}p.sub{color:#a9b1bf}
+.orb{width:min(360px,75vw);aspect-ratio:1;border-radius:50%;margin:auto;position:relative;overflow:hidden;box-shadow:0 0 70px #1b8cff55,inset 0 0 30px #fff6;border:1px solid #cfe6ff99}
+.orb:before{content:"";position:absolute;inset:-20%;background:conic-gradient(#000,#0a3cff,#46e6ff,#f4f4ff,#000 45%,#6d3cff,#02102e,#000);filter:blur(22px);animation:spin 14s linear infinite}
+button,input,select{font:inherit;color:inherit;border-radius:99px;border:1px solid #ffffff40;background:#ffffff0d;padding:11px 22px}
+button{cursor:pointer;transition:.25s}button:hover{transform:translateY(-2px);box-shadow:0 0 24px #2b9dff66}
+button.on{background:#fff;color:#000}option{background:#111}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0;align-items:center}
+.glass{border:1px solid #ffffff26;background:linear-gradient(140deg,#ffffff12,#ffffff05);backdrop-filter:blur(16px);border-radius:24px;padding:22px;margin:16px 0;animation:in .6s both}
+form{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}input,select{width:100%;border-radius:14px}
+.wide{grid-column:1/-1}
+.key{color:#7fe4ff;font-weight:500}a{color:#7fe4ff;overflow-wrap:anywhere}
+.slide{min-height:260px}.flow{display:flex;flex-wrap:wrap;gap:8px}.flow span{border:1px solid #3aa8ff;border-radius:12px;padding:8px 12px}
+#full{position:fixed;inset:0;z-index:9;background:#000;padding:calc(env(safe-area-inset-top,0px) + 24px) 6vw calc(env(safe-area-inset-bottom,0px) + 24px);overflow:auto;font-size:clamp(20px,3vw,32px)}
+[hidden]{display:none!important}
+@keyframes spin{to{transform:rotate(1turn)}}@keyframes in{from{opacity:0;transform:translateY(24px)}}
+@media(max-width:700px){.hero{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{body{background:#fff;color:#000}.no{display:none!important}.glass{border:0;background:none;animation:none}.key,a{color:#000}}
+</style></head><body><main>
+<nav class="no"><svg width="42" height="42" viewBox="0 0 48 48" role="img" aria-label="OxCreator logo"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#46d9ff"/><stop offset="1" stop-color="#5b3cff"/></linearGradient></defs><circle cx="24" cy="24" r="20" fill="none" stroke="url(#g)" stroke-width="5"/><path d="M16 16L32 32M32 16L16 32" stroke="url(#g)" stroke-width="4" stroke-linecap="round"/></svg>OxCreator</nav>
+<section class="hero no"><div><h1>Turn knowledge into powerful presentations.</h1><p class="sub">Research smarter. Speak confidently. Present beautifully.</p>
+<div class="row"><button id="bL">Lecture</button><button id="bP">Paper presentation</button></div>
+<div class="row"><button id="hp" aria-label="Previous example">←</button><span id="ex" class="sub" style="flex:1"></span><button id="hn" aria-label="Next example">→</button></div></div><div class="orb"></div></section>
+<section id="panel" class="glass no" hidden><h2 id="kind"></h2><form id="f">
+<input name="department" list="d" placeholder="Department" required><datalist id="d"><option>Commerce<option>Science<option>Computer and Technology<option>Medical and Health Sciences<option>Arts and Humanities</datalist>
+<input name="course" list="c" placeholder="Course" required><datalist id="c"><option>B.Com<option>B.Com PA<option>BBA<option>BCA<option>B.Sc Physics<option>B.Sc Chemistry<option>B.Sc Mathematics<option>Biotechnology<option>Microbiology<option>Computer Science<option>Data Science<option>Artificial Intelligence<option>Pharmacy<option>Nursing<option>BA English<option>History<option>Economics</datalist>
+<select name="year" aria-label="Year"><option>First Year<option>Second Year</select>
+<input name="subject" placeholder="Subject" required><input class="wide" name="topic" placeholder="Topic, e.g. Engine Trouble" required>
+<select name="language" aria-label="Language"><option>English<option>Tamil<option>Malayalam<option>Kannada<option>Telugu<option>Hindi</select>
+<select name="minutes" aria-label="Duration"><option value="3">3 minutes<option value="5" selected>5 minutes<option value="10">10 minutes</select>
+<button class="wide on" id="go"></button></form></section>
+<p id="msg" role="status" class="no"></p>
+<div class="row no"><select id="saved" aria-label="Saved projects" style="width:auto"></select><button id="del">Delete</button></div>
+<div id="tools" class="row no" hidden><button id="play">Fullscreen</button><button id="prev">Previous</button><button id="next">Next</button><button id="small">A−</button><button id="big">A+</button><button id="copy">Copy script</button><select id="tpl" aria-label="Slide template" style="width:auto"><option value="000000,FFFFFF,46D9FF">Midnight<option value="EEF0F4,111111,1456D9">Titanium<option value="160B33,FFFFFF,B69CFF">Violet</select><button id="ppt">Download PPT</button><button onclick="print()">Save as PDF</button></div>
+<div id="out"></div></main>
+<div id="full" hidden><div class="row"><button id="fp">Previous</button><button id="fn">Next</button><button id="fx">Close</button></div><div id="fb"></div></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+let mode="lecture",data=null,n=0,size=19,e=0;
+const ex=["Example lecture: “Good morning, friends. Today I will speak about teamwork.”","Example slide: Digital payments, in three simple points","Example talk: Why clean water matters"];
+const show=d=>{e=(e+d+3)%3;$("ex").textContent=ex[e]};show(0);$("hp").onclick=()=>show(-1);$("hn").onclick=()=>show(1);
+if(!matchMedia("(prefers-reduced-motion:reduce)").matches)setInterval(()=>show(1),6000);
+function pick(m){mode=m;$("panel").hidden=false;$("kind").textContent=m=="lecture"?"Lecture":"Paper presentation";$("go").textContent=m=="lecture"?"Generate lecture":"Generate presentation";$("bL").className=m=="lecture"?"on":"";$("bP").className=m=="paper"?"on":"";$("panel").scrollIntoView({behavior:"smooth"})}
+$("bL").onclick=()=>pick("lecture");$("bP").onclick=()=>pick("paper");
+const load=()=>{try{return JSON.parse(localStorage.ox2||"[]")}catch{return[]}};
+const list=()=>$("saved").innerHTML="<option value=''>Saved projects"+load().map((p,i)=>"<option value="+i+">"+esc(p.title)).join("");
+const sec=(s,i)=>"<section class='glass slide' id=s"+i+"><h3>"+(i+1)+". "+esc(s.heading)+"</h3>"+(data.mode=="lecture"?s.lines.map(l=>"<p"+(l==s.key?" class=key":"")+">"+esc(l)+"</p>").join(""):"<ul>"+s.lines.map(l=>"<li>"+esc(l)+"</li>").join("")+"</ul>"+(s.flow?.length?"<div class=flow>"+s.flow.map(x=>"<span>"+esc(x)+"</span>").join("→")+"</div>":""))+"</section>";
+function render(d){data=d;n=0;$("tools").hidden=!d;if(!d){$("out").innerHTML="";return}
+ const lec=d.mode=="lecture";$("copy").hidden=!lec;$("ppt").hidden=$("tpl").hidden=lec;
+ $("out").innerHTML="<h2>"+esc(d.title)+"</h2>"+(lec?"<p class='sub no'>What to say</p>":"")+"<div style='font-size:"+size+"px' id=body>"+d.sections.map(sec).join("")+"</div>"+
+ (lec?"":"<details class='glass no'><summary>Speaker notes</summary>"+d.sections.map(s=>"<p><b>"+esc(s.heading)+":</b> "+esc(s.notes)+"</p>").join("")+"</details>")+
+ "<details class=glass><summary>References</summary>"+(d.refs.length?d.refs.map(r=>"<p><a target=_blank rel=noopener href='"+esc(r.url)+"'>"+esc(r.title||r.url)+"</a></p>").join(""):"<p>No web sources were returned. Check the facts before you present.</p>")+(d.unsure?"<p>Please check: "+esc(d.unsure)+"</p>":"")+"</details>"}
+$("f").onsubmit=async ev=>{ev.preventDefault();const m=mode,v=Object.fromEntries(new FormData($("f")));$("go").disabled=true;
+ try{$("msg").textContent="Researching and writing. This can take a few minutes.";
+  const res=await fetch("/api/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({...v,mode:m})});
+  const d=await res.json().catch(()=>({}));if(!res.ok)throw Error(d.error||"Too many requests or a server problem. Try again shortly.");
+  if(!d.sections?.every(s=>Array.isArray(s.lines)))throw Error("The result was incomplete. Generate again.");
+  d.mode=m;d.refs=d.refs||[];render(d);$("msg").textContent="";
+  try{localStorage.ox2=JSON.stringify([d,...load()].slice(0,15));list()}catch{$("msg").textContent="Could not save in this browser."}
+ }catch(x){$("msg").textContent=x.message||"Generation failed. Try again."}$("go").disabled=false};
+$("saved").onchange=ev=>ev.target.value&&render(load()[ev.target.value]);
+$("del").onclick=()=>{const i=$("saved").value;if(!i)return $("msg").textContent="Choose a saved project first.";const a=load();a.splice(i,1);try{localStorage.ox2=JSON.stringify(a)}catch{}list();render(null)};
+const go=d=>{if(!data)return;n=Math.max(0,Math.min(data.sections.length-1,n+d));if($("full").hidden)$("s"+n).scrollIntoView({behavior:"smooth"});else $("fb").innerHTML=sec(data.sections[n],n).replace(/ id=s\d+/,"")};
+$("prev").onclick=$("fp").onclick=()=>go(-1);$("next").onclick=$("fn").onclick=()=>go(1);
+$("play").onclick=()=>{$("full").hidden=false;go(0)};$("fx").onclick=()=>$("full").hidden=true;
+onkeydown=ev=>{if(ev.key=="Escape")$("full").hidden=true;if(!$("full").hidden){if(ev.key=="ArrowRight")go(1);if(ev.key=="ArrowLeft")go(-1)}};
+const zoom=d=>{size=Math.max(15,Math.min(34,size+d));$("body").style.fontSize=size+"px"};$("small").onclick=()=>zoom(-2);$("big").onclick=()=>zoom(2);
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(data.sections.map(s=>s.lines.join(" ")).join("\n\n"));$("msg").textContent="Script copied."}catch{$("msg").textContent="Copy was blocked. Select the text instead."}};
+$("ppt").onclick=async()=>{try{const [bg,fg,ac]=$("tpl").value.split(","),p=new PptxGenJS();p.layout="LAYOUT_WIDE";
+ const add=(t,lines,notes)=>{const s=p.addSlide();s.background={color:bg};s.addText(t,{x:.7,y:.5,w:11.9,h:1.3,fontSize:32,bold:true,color:ac,fit:"shrink"});s.addText(lines.join("\n"),{x:.7,y:2,w:11.9,h:4.8,fontSize:22,color:fg,valign:"top",fit:"shrink"});if(notes)s.addNotes(notes)};
+ add(data.title,[]);data.sections.forEach(s=>add(s.heading,[...s.lines,...(s.flow?.length?[s.flow.join(" → ")]:[])],s.notes));
+ if(data.refs.length)add("References",data.refs.slice(0,8).map(r=>r.url));
+ await p.writeFile({fileName:"OxCreator.pptx"})}catch{$("msg").textContent="The PPT was not downloaded."}};
+list();
+</script></body></html>
